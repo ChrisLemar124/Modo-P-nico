@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta Primeros Auxilios -->
+    <color name="rojo_vino">#7F3038</color>
+    <color name="rojo_principal">#A94D54</color>
+    <color name="rojo_suave">#C87579</color>
+    <color name="rosa_arcilla">#DFA5A4</color>
+    <color name="rosa_palido">#F0D4D0</color>
+    <color name="fondo_calido">#F8EDEA</color>
+</resources>
