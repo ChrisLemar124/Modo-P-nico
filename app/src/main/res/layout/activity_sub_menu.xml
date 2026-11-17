@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_calido"
+    tools:context=".SubMenuActivity">
+
+    <LinearLayout
+        android:id="@+id/topBarSubMenu"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/rojo_vino"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="52dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnRegresarSubMenu"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Regresar"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:id="@+id/txtTituloSubMenu"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Emergencia"
+            android:textColor="@color/fondo_calido"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/gridOpciones"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/contenedor911SubMenu"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/topBarSubMenu">
+
+        <!-- Opción 1 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardOpcion1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="@color/rosa_palido"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/rojo_vino"
+            app:strokeWidth="3dp"
+            app:layout_constraintBottom_toTopOf="@+id/cardOpcion3"
+            app:layout_constraintEnd_toStartOf="@+id/cardOpcion2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <View
+                android:id="@+id/fillOpcion1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/rojo_vino"
+                android:visibility="invisible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/imgOpcion1"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_marginBottom="10dp"
+                    android:contentDescription="Opción 1"
+                    android:scaleType="fitCenter"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/txtOpcion1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Opción 1"
+                    android:textColor="@color/rojo_vino"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Opción 2 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardOpcion2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="@color/rosa_palido"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/rojo_vino"
+            app:strokeWidth="3dp"
+            app:layout_constraintBottom_toTopOf="@+id/cardOpcion4"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/cardOpcion1"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <View
+                android:id="@+id/fillOpcion2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/rojo_vino"
+                android:visibility="invisible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/imgOpcion2"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_marginBottom="10dp"
+                    android:contentDescription="Opción 2"
+                    android:scaleType="fitCenter"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/txtOpcion2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Opción 2"
+                    android:textColor="@color/rojo_vino"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Opción 3 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardOpcion3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:cardBackgroundColor="@color/rosa_palido"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/rojo_vino"
+            app:strokeWidth="3dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/cardOpcion4"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cardOpcion1">
+
+            <View
+                android:id="@+id/fillOpcion3"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/rojo_vino"
+                android:visibility="invisible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/imgOpcion3"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_marginBottom="10dp"
+                    android:contentDescription="Opción 3"
+                    android:scaleType="fitCenter"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/txtOpcion3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Opción 3"
+                    android:textColor="@color/rojo_vino"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Opción 4 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardOpcion4"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="@color/rosa_palido"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/rojo_vino"
+            app:strokeWidth="3dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/cardOpcion3"
+            app:layout_constraintTop_toBottomOf="@+id/cardOpcion2">
+
+            <View
+                android:id="@+id/fillOpcion4"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/rojo_vino"
+                android:visibility="invisible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/imgOpcion4"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_marginBottom="10dp"
+                    android:contentDescription="Opción 4"
+                    android:scaleType="fitCenter"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/txtOpcion4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Opción 4"
+                    android:textColor="@color/rojo_vino"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <FrameLayout
+        android:id="@+id/contenedor911SubMenu"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/fondo_calido"
+        android:paddingTop="10dp"
+        android:paddingBottom="18dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn911SubMenu"
+            android:layout_width="165dp"
+            android:layout_height="165dp"
+            android:layout_gravity="center"
+            android:text="LLAMAR\n911"
+            android:textColor="@color/white"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/rojo_vino"
+            app:cornerRadius="83dp"
+            app:elevation="6dp"
+            app:strokeColor="@color/rojo_principal"
+            app:strokeWidth="4dp" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

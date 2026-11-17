@@ -21,6 +21,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".SubMenuActivity"
+            android:launchMode="singleTop" />
+        <activity
+            android:name=".InstruccionesActivity"
+            android:launchMode="singleTop" />
     </application>
 
 </manifest>

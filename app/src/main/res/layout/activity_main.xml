@@ -9,7 +9,7 @@
     android:background="@color/fondo_calido"
     tools:context=".MainActivity">
 
-    <!-- 1. Barra superior expandida en Rojo Vino (libre de la hora y notificaciones) -->
+    <!-- barra superior expandida en Rojo Vino -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="0dp"
@@ -25,7 +25,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Caja de búsqueda grande y fácil de ver -->
+        <!-- caja de búsqueda grande y fácil de ver -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
             android:layout_height="52dp"
@@ -53,7 +53,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Botón circular para búsqueda por voz -->
+        <!-- botón circular para búsqueda por voz -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnVoz"
             android:layout_width="52dp"
@@ -76,7 +76,7 @@
 
     </LinearLayout>
 
-    <!-- 2. Área desplazable exclusiva (termina ARRIBA del botón 911) -->
+    <!--  area desplazable exclusiva  -->
     <ScrollView
         android:id="@+id/scrollEmergencias"
         android:layout_width="0dp"
@@ -101,7 +101,7 @@
 
     </ScrollView>
 
-    <!-- 3. Zona inferior exclusiva para el botón 911 -->
+    <!-- zona inferior exclusiva para el botón 911 -->
     <FrameLayout
         android:id="@+id/contenedor911"
         android:layout_width="0dp"

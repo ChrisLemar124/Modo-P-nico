@@ -30,21 +30,35 @@ public class MainActivity extends AppCompatActivity {
 
     private GridLayout gridBotones;
     private EditText etBuscar;
+    private boolean navegando = false;
 
-    private final String[] emergencias = {
-            "Fracturas",
-            "Ataque al corazón",
-            "Intoxicación",
-            "Golpes de calor",
-            "Crisis de ansiedad o pánico",
-            "Picaduras de insectos",
-            "Contusiones",
-            "Heridas abiertas",
-            "Quemaduras",
-            "Atragantamiento"
+    private static final String[] GRUPOS_EDAD = {
+            "Niños",
+            "Mujeres\nembarazadas",
+            "Jóvenes\ny adultos",
+            "Adultos\nmayores"
     };
 
-    // Lanzador moderno para recibir lo que el usuario diga por voz
+    private static final String[] ZONAS_FRACTURA = {
+            "Brazo o pierna",
+            "Cabeza, cuello\no espalda",
+            "Costillas\no cadera",
+            "Fractura expuesta\n(con sangre)"
+    };
+
+    private final Emergencia[] emergencias = {
+            new Emergencia("Atragantamiento", GRUPOS_EDAD),
+            new Emergencia("Ataque al corazón", GRUPOS_EDAD),
+            new Emergencia("Intoxicación", GRUPOS_EDAD),
+            new Emergencia("Fracturas", ZONAS_FRACTURA),
+            new Emergencia("Heridas abiertas", null),
+            new Emergencia("Quemaduras", null),
+            new Emergencia("Golpes de calor", null),
+            new Emergencia("Crisis de ansiedad o pánico", null),
+            new Emergencia("Picaduras de insectos", null),
+            new Emergencia("Contusiones", null)
+    };
+
     private final ActivityResultLauncher<Intent> vozLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
@@ -69,10 +83,8 @@ public class MainActivity extends AppCompatActivity {
         etBuscar = findViewById(R.id.etBuscar);
         View btnVoz = findViewById(R.id.btnVoz);
 
-        // Dibujar todos los botones al iniciar
         mostrarBotonesFiltrados("");
 
-        // Filtrar en tiempo real mientras se escribe
         etBuscar.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -86,7 +98,6 @@ public class MainActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
 
-        // Acción del botón circular de búsqueda por voz
         btnVoz.setOnClickListener(v -> {
             v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(80).withEndAction(() ->
                     v.animate().scaleX(1f).scaleY(1f).setDuration(150)
@@ -101,13 +112,15 @@ public class MainActivity extends AppCompatActivity {
             try {
                 vozLauncher.launch(intent);
             } catch (Exception e) {
-                Toast.makeText(this, "Búsqueda por voz no disponible en este dispositivo", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Búsqueda por voz no disponible", Toast.LENGTH_SHORT).show();
             }
         });
 
-        // Botón 911 fijo con rebote rápido al presionar
         Button btn911 = findViewById(R.id.btn911);
         btn911.setOnClickListener(v -> {
+            if (navegando) return;
+            navegando = true;
+
             v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(80).withEndAction(() ->
                     v.animate().scaleX(1f).scaleY(1f).setDuration(160)
                             .setInterpolator(new OvershootInterpolator(2.0f)).withEndAction(() -> {
@@ -118,13 +131,21 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        navegando = false;
+    }
+
     private void mostrarBotonesFiltrados(String consulta) {
         gridBotones.removeAllViews();
         String filtroLimpio = quitarAcentos(consulta.toLowerCase().trim());
         LayoutInflater inflater = LayoutInflater.from(this);
 
-        for (String titulo : emergencias) {
+        for (Emergencia emergencia : emergencias) {
+            String titulo = emergencia.getTitulo();
             String tituloLimpio = quitarAcentos(titulo.toLowerCase());
+
             if (filtroLimpio.isEmpty() || tituloLimpio.contains(filtroLimpio)) {
                 View itemView = inflater.inflate(R.layout.item_boton_emergencia, gridBotones, false);
                 View fillView = itemView.findViewById(R.id.fillBoton);
@@ -137,16 +158,30 @@ public class MainActivity extends AppCompatActivity {
                 params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
                 itemView.setLayoutParams(params);
 
-                configurarBotonAnimado(itemView, fillView, txtView, () ->
-                        Toast.makeText(this, "Abriendo guía: " + titulo, Toast.LENGTH_SHORT).show()
-                );
+                configurarBotonAnimado(itemView, fillView, txtView, () -> navegarSegunEmergencia(emergencia));
 
                 gridBotones.addView(itemView);
             }
         }
     }
 
-    // Quita acentos para que buscar "corazon" encuentre "Ataque al corazón"
+    private void navegarSegunEmergencia(Emergencia emergencia) {
+        if (navegando) return;
+        navegando = true;
+
+        Intent intent;
+        if (emergencia.tieneSubmenu()) {
+            intent = new Intent(MainActivity.this, SubMenuActivity.class);
+            intent.putExtra(InstruccionesActivity.EXTRA_EMERGENCIA, emergencia.getTitulo());
+            intent.putExtra(SubMenuActivity.EXTRA_OPCIONES, emergencia.getOpcionesSubmenu());
+        } else {
+            intent = new Intent(MainActivity.this, InstruccionesActivity.class);
+            intent.putExtra(InstruccionesActivity.EXTRA_EMERGENCIA, emergencia.getTitulo());
+            intent.putExtra(InstruccionesActivity.EXTRA_GRUPO, "Protocolo general");
+        }
+        startActivity(intent);
+    }
+
     private String quitarAcentos(String texto) {
         String normalizado = Normalizer.normalize(texto, Normalizer.Form.NFD);
         return normalizado.replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
@@ -162,6 +197,8 @@ public class MainActivity extends AppCompatActivity {
         });
 
         card.setOnTouchListener((v, event) -> {
+            if (navegando) return true;
+
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:
                     v.animate()
