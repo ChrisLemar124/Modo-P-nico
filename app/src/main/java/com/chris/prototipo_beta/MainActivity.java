@@ -2,7 +2,6 @@ package com.chris.prototipo_beta;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
@@ -13,16 +12,13 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.GridLayout;
-import android.widget.TextView;
+import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
-import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -39,6 +35,13 @@ public class MainActivity extends AppCompatActivity {
             "Adultos\nmayores"
     };
 
+    private static final int[] IMAGENES_EDAD = {
+            R.drawable.img_ninos,
+            R.drawable.img_mujereembarazada,
+            R.drawable.img_jovenes,
+            R.drawable.img_adultosmayores
+    };
+
     private static final String[] ZONAS_FRACTURA = {
             "Brazo o pierna",
             "Cabeza, cuello\no espalda",
@@ -47,18 +50,47 @@ public class MainActivity extends AppCompatActivity {
     };
 
     private final Emergencia[] emergencias = {
-            new Emergencia("Atragantamiento", GRUPOS_EDAD),
-            new Emergencia("Ataque al corazón", GRUPOS_EDAD),
-            new Emergencia("Intoxicación", GRUPOS_EDAD),
-            new Emergencia("Fracturas", ZONAS_FRACTURA),
-            new Emergencia("Heridas abiertas", null),
-            new Emergencia("Quemaduras", null),
-            new Emergencia("Golpes de calor", null),
-            new Emergencia("Crisis de ansiedad o pánico", null),
-            new Emergencia("Picaduras de insectos", null),
-            new Emergencia("Contusiones", null)
+            new Emergencia("Atragantamiento", R.drawable.img_atragantamiento, GRUPOS_EDAD, IMAGENES_EDAD, new String[]{
+                    "ahogo", "se ahoga", "asfixia", "comida atorada", "no puede respirar",
+                    "garganta", "tragando", "heimlich", "bebe ahogandose", "atoro"
+            }),
+            new Emergencia("Ataque al corazón", R.drawable.img_ataquecorazon, GRUPOS_EDAD, IMAGENES_EDAD, new String[]{
+                    "infarto", "pecho", "dolor de pecho", "paro", "paro cardiaco",
+                    "corazon", "desmayo", "no respira", "rcp", "brazo izquierdo", "presion"
+            }),
+            new Emergencia("Intoxicación", R.drawable.img_envenenamiento, GRUPOS_EDAD, IMAGENES_EDAD, new String[]{
+                    "envenenamiento", "veneno", "tomo cloro", "pastillas", "medicamento",
+                    "comida echada a perder", "vomito", "gas", "quimico", "sobredosis", "alergia"
+            }),
+            new Emergencia("Fracturas", R.drawable.img_fractura, ZONAS_FRACTURA, null, new String[]{
+                    "hueso roto", "se rompio", "quebro", "zafadura", "esguince",
+                    "torcedura", "no puede mover", "brazo roto", "pierna rota", "cuello", "espalda"
+            }),
+            new Emergencia("Heridas abiertas", R.drawable.img_heridas, null, null, new String[]{
+                    "cortada", "sangre", "sangrado", "hemorragia", "cuchillo",
+                    "vidrio", "raspon profundo", "se corto", "desangrando", "mordida", "abierta"
+            }),
+            new Emergencia("Quemaduras", R.drawable.img_quemadura, null, null, new String[]{
+                    "quemo", "fuego", "agua hirviendo", "aceite", "sol",
+                    "ampolla", "plancha", "estufa", "electricidad", "toques", "lumbre"
+            }),
+            new Emergencia("Golpes de calor", R.drawable.img_golpecalor, null, null, new String[]{
+                    "insolacion", "mucho calor", "deshidratacion", "mareo por calor",
+                    "solazo", "bochorno", "fiebre alta", "sudoracion", "calor"
+            }),
+            new Emergencia("Crisis de ansiedad o pánico", R.drawable.img_ansiedad, null, null, new String[]{
+                    "nervios", "ataque de panico", "ansiedad", "hiperventilando",
+                    "falta el aire", "temblando", "miedo", "estres", "alterado", "no se calma"
+            }),
+            new Emergencia("Picaduras de insectos", R.drawable.img_picaduras, null, null, new String[]{
+                    "piquete", "picadura", "abeja", "avispa", "alacran",
+                    "arana", "mosquito", "zancudo", "roncha", "aguijon", "hormiga", "bicho"
+            }),
+            new Emergencia("Contusiones", R.drawable.img_contusiones, null, null, new String[]{
+                    "golpe", "golpe en la cabeza", "chichon", "moreton", "caida",
+                    "machucon", "se pego", "choque", "inflamacion", "cabeza"
+            })
     };
-
     private final ActivityResultLauncher<Intent> vozLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
@@ -112,23 +144,11 @@ public class MainActivity extends AppCompatActivity {
             try {
                 vozLauncher.launch(intent);
             } catch (Exception e) {
-                Toast.makeText(this, "Búsqueda por voz no disponible", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Busqueda por voz no disponible", Toast.LENGTH_SHORT).show();
             }
         });
 
-        Button btn911 = findViewById(R.id.btn911);
-        btn911.setOnClickListener(v -> {
-            if (navegando) return;
-            navegando = true;
-
-            v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(80).withEndAction(() ->
-                    v.animate().scaleX(1f).scaleY(1f).setDuration(160)
-                            .setInterpolator(new OvershootInterpolator(2.0f)).withEndAction(() -> {
-                                Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:911"));
-                                startActivity(intent);
-                            }).start()
-            ).start();
-        });
+        Boton911Helper.configurar(findViewById(android.R.id.content));
     }
 
     @Override
@@ -139,26 +159,24 @@ public class MainActivity extends AppCompatActivity {
 
     private void mostrarBotonesFiltrados(String consulta) {
         gridBotones.removeAllViews();
-        String filtroLimpio = quitarAcentos(consulta.toLowerCase().trim());
         LayoutInflater inflater = LayoutInflater.from(this);
 
         for (Emergencia emergencia : emergencias) {
-            String titulo = emergencia.getTitulo();
-            String tituloLimpio = quitarAcentos(titulo.toLowerCase());
-
-            if (filtroLimpio.isEmpty() || tituloLimpio.contains(filtroLimpio)) {
+            if (emergencia.coincideConBusqueda(consulta)) {
                 View itemView = inflater.inflate(R.layout.item_boton_emergencia, gridBotones, false);
                 View fillView = itemView.findViewById(R.id.fillBoton);
-                TextView txtView = itemView.findViewById(R.id.txtBoton);
+                ImageView imgView = itemView.findViewById(R.id.imgBoton);
 
-                txtView.setText(titulo);
+                if (emergencia.getImagenResId() != 0) {
+                    imgView.setImageResource(emergencia.getImagenResId());
+                }
 
                 GridLayout.LayoutParams params = (GridLayout.LayoutParams) itemView.getLayoutParams();
                 params.width = 0;
                 params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
                 itemView.setLayoutParams(params);
 
-                configurarBotonAnimado(itemView, fillView, txtView, () -> navegarSegunEmergencia(emergencia));
+                configurarBotonAnimado(itemView, fillView, () -> navegarSegunEmergencia(emergencia));
 
                 gridBotones.addView(itemView);
             }
@@ -174,6 +192,7 @@ public class MainActivity extends AppCompatActivity {
             intent = new Intent(MainActivity.this, SubMenuActivity.class);
             intent.putExtra(InstruccionesActivity.EXTRA_EMERGENCIA, emergencia.getTitulo());
             intent.putExtra(SubMenuActivity.EXTRA_OPCIONES, emergencia.getOpcionesSubmenu());
+            intent.putExtra(SubMenuActivity.EXTRA_IMAGENES, emergencia.getImagenesSubmenu());
         } else {
             intent = new Intent(MainActivity.this, InstruccionesActivity.class);
             intent.putExtra(InstruccionesActivity.EXTRA_EMERGENCIA, emergencia.getTitulo());
@@ -182,15 +201,8 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private String quitarAcentos(String texto) {
-        String normalizado = Normalizer.normalize(texto, Normalizer.Form.NFD);
-        return normalizado.replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
-    }
-
     @SuppressLint("ClickableViewAccessibility")
-    private void configurarBotonAnimado(View card, View fillView, TextView textView, Runnable accionAlHacerClick) {
-        int colorRojoVino = ContextCompat.getColor(this, R.color.rojo_vino);
-
+    private void configurarBotonAnimado(View card, View fillView, Runnable accionAlHacerClick) {
         card.post(() -> {
             fillView.setTranslationY(card.getHeight());
             fillView.setVisibility(View.VISIBLE);
@@ -213,8 +225,6 @@ public class MainActivity extends AppCompatActivity {
                             .setDuration(160)
                             .setInterpolator(new DecelerateInterpolator())
                             .start();
-
-                    textView.setTextColor(Color.WHITE);
                     return true;
 
                 case MotionEvent.ACTION_UP:
@@ -231,14 +241,12 @@ public class MainActivity extends AppCompatActivity {
                                 .translationY(v.getHeight())
                                 .setDuration(180)
                                 .start();
-                        textView.setTextColor(colorRojoVino);
                     }, 160);
                     return true;
 
                 case MotionEvent.ACTION_CANCEL:
                     v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(120).start();
                     fillView.animate().translationY(v.getHeight()).setDuration(120).start();
-                    textView.setTextColor(colorRojoVino);
                     return true;
             }
             return false;

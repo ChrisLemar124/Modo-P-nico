@@ -37,15 +37,6 @@ public class InstruccionesActivity extends AppCompatActivity {
         ImageButton btnRegresar = findViewById(R.id.btnRegresarInstrucciones);
         btnRegresar.setOnClickListener(v -> finish());
 
-        Button btn911 = findViewById(R.id.btn911Instrucciones);
-        btn911.setOnClickListener(v -> {
-            v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(80).withEndAction(() ->
-                    v.animate().scaleX(1f).scaleY(1f).setDuration(160)
-                            .setInterpolator(new OvershootInterpolator(2.0f)).withEndAction(() -> {
-                                Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:911"));
-                                startActivity(intent);
-                            }).start()
-            ).start();
-        });
+        Boton911Helper.configurar(findViewById(android.R.id.content));
     }
 }

@@ -72,39 +72,30 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
+            <ImageView
+                android:id="@+id/imgOpcion1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Opción 1"
+                android:scaleType="centerCrop" />
+
             <View
                 android:id="@+id/fillOpcion1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/rojo_vino"
+                android:background="#B37F3038"
                 android:visibility="invisible" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtOpcion1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:id="@+id/imgOpcion1"
-                    android:layout_width="84dp"
-                    android:layout_height="84dp"
-                    android:layout_marginBottom="10dp"
-                    android:contentDescription="Opción 1"
-                    android:scaleType="fitCenter"
-                    android:visibility="invisible" />
-
-                <TextView
-                    android:id="@+id/txtOpcion1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="Opción 1"
-                    android:textColor="@color/rojo_vino"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:padding="12dp"
+                android:text="Opción 1"
+                android:textColor="@color/rojo_vino"
+                android:textSize="17sp"
+                android:textStyle="bold" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Opción 2 -->
@@ -124,39 +115,30 @@
             app:layout_constraintStart_toEndOf="@+id/cardOpcion1"
             app:layout_constraintTop_toTopOf="parent">
 
+            <ImageView
+                android:id="@+id/imgOpcion2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Opción 2"
+                android:scaleType="centerCrop" />
+
             <View
                 android:id="@+id/fillOpcion2"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/rojo_vino"
+                android:background="#B37F3038"
                 android:visibility="invisible" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtOpcion2"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:id="@+id/imgOpcion2"
-                    android:layout_width="84dp"
-                    android:layout_height="84dp"
-                    android:layout_marginBottom="10dp"
-                    android:contentDescription="Opción 2"
-                    android:scaleType="fitCenter"
-                    android:visibility="invisible" />
-
-                <TextView
-                    android:id="@+id/txtOpcion2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="Opción 2"
-                    android:textColor="@color/rojo_vino"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:padding="12dp"
+                android:text="Opción 2"
+                android:textColor="@color/rojo_vino"
+                android:textSize="17sp"
+                android:textStyle="bold" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Opción 3 -->
@@ -176,39 +158,30 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/cardOpcion1">
 
+            <ImageView
+                android:id="@+id/imgOpcion3"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Opción 3"
+                android:scaleType="centerCrop" />
+
             <View
                 android:id="@+id/fillOpcion3"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/rojo_vino"
+                android:background="#B37F3038"
                 android:visibility="invisible" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtOpcion3"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:id="@+id/imgOpcion3"
-                    android:layout_width="84dp"
-                    android:layout_height="84dp"
-                    android:layout_marginBottom="10dp"
-                    android:contentDescription="Opción 3"
-                    android:scaleType="fitCenter"
-                    android:visibility="invisible" />
-
-                <TextView
-                    android:id="@+id/txtOpcion3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="Opción 3"
-                    android:textColor="@color/rojo_vino"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:padding="12dp"
+                android:text="Opción 3"
+                android:textColor="@color/rojo_vino"
+                android:textSize="17sp"
+                android:textStyle="bold" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Opción 4 -->
@@ -228,69 +201,41 @@
             app:layout_constraintStart_toEndOf="@+id/cardOpcion3"
             app:layout_constraintTop_toBottomOf="@+id/cardOpcion2">
 
+            <ImageView
+                android:id="@+id/imgOpcion4"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Opción 4"
+                android:scaleType="centerCrop" />
+
             <View
                 android:id="@+id/fillOpcion4"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@color/rojo_vino"
+                android:background="#B37F3038"
                 android:visibility="invisible" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtOpcion4"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:id="@+id/imgOpcion4"
-                    android:layout_width="84dp"
-                    android:layout_height="84dp"
-                    android:layout_marginBottom="10dp"
-                    android:contentDescription="Opción 4"
-                    android:scaleType="fitCenter"
-                    android:visibility="invisible" />
-
-                <TextView
-                    android:id="@+id/txtOpcion4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="Opción 4"
-                    android:textColor="@color/rojo_vino"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:padding="12dp"
+                android:text="Opción 4"
+                android:textColor="@color/rojo_vino"
+                android:textSize="17sp"
+                android:textStyle="bold" />
         </com.google.android.material.card.MaterialCardView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <FrameLayout
+    <include
         android:id="@+id/contenedor911SubMenu"
+        layout="@layout/view_boton_911"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/fondo_calido"
-        android:paddingTop="10dp"
-        android:paddingBottom="18dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn911SubMenu"
-            android:layout_width="165dp"
-            android:layout_height="165dp"
-            android:layout_gravity="center"
-            android:text="LLAMAR\n911"
-            android:textColor="@color/white"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/rojo_vino"
-            app:cornerRadius="83dp"
-            app:elevation="6dp"
-            app:strokeColor="@color/rojo_principal"
-            app:strokeWidth="4dp" />
-
-    </FrameLayout>
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -3,14 +3,13 @@ package com.chris.prototipo_beta;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
-import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -18,6 +17,7 @@ import androidx.core.content.ContextCompat;
 public class SubMenuActivity extends AppCompatActivity {
 
     public static final String EXTRA_OPCIONES = "OPCIONES_SUBMENU";
+    public static final String EXTRA_IMAGENES = "IMAGENES_SUBMENU";
 
     private String emergenciaSeleccionada;
     private boolean navegando = false;
@@ -29,6 +29,7 @@ public class SubMenuActivity extends AppCompatActivity {
 
         emergenciaSeleccionada = getIntent().getStringExtra(InstruccionesActivity.EXTRA_EMERGENCIA);
         String[] opciones = getIntent().getStringArrayExtra(EXTRA_OPCIONES);
+        int[] imagenes = getIntent().getIntArrayExtra(EXTRA_IMAGENES);
 
         if (emergenciaSeleccionada == null) {
             emergenciaSeleccionada = "Primeros auxilios";
@@ -57,6 +58,13 @@ public class SubMenuActivity extends AppCompatActivity {
                 findViewById(R.id.fillOpcion4)
         };
 
+        ImageView[] imageViews = {
+                findViewById(R.id.imgOpcion1),
+                findViewById(R.id.imgOpcion2),
+                findViewById(R.id.imgOpcion3),
+                findViewById(R.id.imgOpcion4)
+        };
+
         TextView[] textos = {
                 findViewById(R.id.txtOpcion1),
                 findViewById(R.id.txtOpcion2),
@@ -66,23 +74,20 @@ public class SubMenuActivity extends AppCompatActivity {
 
         for (int i = 0; i < 4; i++) {
             final String opcionElegida = opciones[i];
-            textos[i].setText(opcionElegida);
-            configurarBotonAnimado(cards[i], fills[i], textos[i], () -> abrirInstrucciones(opcionElegida));
+            int imgId = (imagenes != null && imagenes.length > i) ? imagenes[i] : 0;
+
+            if (imgId != 0) {
+                imageViews[i].setImageResource(imgId);
+                textos[i].setVisibility(View.GONE);
+            } else {
+                textos[i].setText(opcionElegida);
+                textos[i].setVisibility(View.VISIBLE);
+            }
+
+            configurarBotonAnimado(cards[i], fills[i], textos[i], imgId != 0, () -> abrirInstrucciones(opcionElegida));
         }
 
-        Button btn911 = findViewById(R.id.btn911SubMenu);
-        btn911.setOnClickListener(v -> {
-            if (navegando) return;
-            navegando = true;
-
-            v.animate().scaleX(0.9f).scaleY(0.9f).setDuration(80).withEndAction(() ->
-                    v.animate().scaleX(1f).scaleY(1f).setDuration(160)
-                            .setInterpolator(new OvershootInterpolator(2.0f)).withEndAction(() -> {
-                                Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:911"));
-                                startActivity(intent);
-                            }).start()
-            ).start();
-        });
+        Boton911Helper.configurar(findViewById(android.R.id.content));
     }
 
     @Override
@@ -102,7 +107,7 @@ public class SubMenuActivity extends AppCompatActivity {
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    private void configurarBotonAnimado(View card, View fillView, TextView textView, Runnable accion) {
+    private void configurarBotonAnimado(View card, View fillView, TextView textView, boolean tieneImagen, Runnable accion) {
         int colorRojoVino = ContextCompat.getColor(this, R.color.rojo_vino);
 
         card.post(() -> {
@@ -128,7 +133,7 @@ public class SubMenuActivity extends AppCompatActivity {
                             .setInterpolator(new DecelerateInterpolator())
                             .start();
 
-                    textView.setTextColor(Color.WHITE);
+                    if (!tieneImagen) textView.setTextColor(Color.WHITE);
                     return true;
 
                 case MotionEvent.ACTION_UP:
@@ -145,14 +150,14 @@ public class SubMenuActivity extends AppCompatActivity {
                                 .translationY(v.getHeight())
                                 .setDuration(180)
                                 .start();
-                        textView.setTextColor(colorRojoVino);
+                        if (!tieneImagen) textView.setTextColor(colorRojoVino);
                     }, 160);
                     return true;
 
                 case MotionEvent.ACTION_CANCEL:
                     v.animate().scaleX(1.0f).scaleY(1.0f).setDuration(120).start();
                     fillView.animate().translationY(v.getHeight()).setDuration(120).start();
-                    textView.setTextColor(colorRojoVino);
+                    if (!tieneImagen) textView.setTextColor(colorRojoVino);
                     return true;
             }
             return false;

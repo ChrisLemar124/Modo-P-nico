@@ -101,33 +101,14 @@
 
     </ScrollView>
 
-    <!-- zona inferior exclusiva para el botón 911 -->
-    <FrameLayout
+    <!-- zona inferior para el botón 911 -->
+    <include
         android:id="@+id/contenedor911"
+        layout="@layout/view_boton_911"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/fondo_calido"
-        android:paddingTop="10dp"
-        android:paddingBottom="18dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn911"
-            android:layout_width="165dp"
-            android:layout_height="165dp"
-            android:layout_gravity="center"
-            android:text="LLAMAR\n911"
-            android:textColor="@color/white"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/rojo_vino"
-            app:cornerRadius="83dp"
-            app:elevation="6dp"
-            app:strokeColor="@color/rojo_principal"
-            app:strokeWidth="4dp" />
-
-    </FrameLayout>
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
